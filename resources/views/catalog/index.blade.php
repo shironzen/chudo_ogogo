@@ -4,33 +4,33 @@
     <meta charset="UTF-8">
     <title>Каталог — Чудо Обувь</title>
     <style>
-        body { font-family: sans-serif; background: #f4f6f9; margin: 0; color: #333; display: flex; flex-direction: column; min-height: 100vh; }
+        body { font-family: Calibri, sans-serif; background: #FFFFFF; margin: 0; color: #222; display: flex; flex-direction: column; min-height: 100vh; }
         .container { max-width: 1100px; width: 100%; margin: 30px auto; padding: 0 20px; box-sizing: border-box; }
-        .filters { background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); margin-bottom: 25px; display: flex; gap: 10px; flex-wrap: wrap; }
-        .filters input, .filters select { padding: 8px; border: 1px solid #ccc; border-radius: 4px; flex: 1; min-width: 150px; }
-        .filters button { padding: 8px 20px; background: #0d6efd; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+        .filters { background: #D2F6E7; padding: 15px; border-radius: 8px; margin-bottom: 25px; display: flex; gap: 10px; flex-wrap: wrap; }
+        .filters input, .filters select { padding: 8px; border: 1px solid #70B2AF; border-radius: 4px; flex: 1; min-width: 150px; font-family: Calibri, sans-serif; }
+        .filters button { padding: 8px 20px; background: #70B2AF; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-family: Calibri, sans-serif; }
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-        .card { background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); overflow: hidden; display: flex; flex-direction: column; }
-        .card-img { height: 180px; background: #e9ecef; display: flex; align-items: center; justify-content: center; color: #666; font-size: 14px; }
-        .card-img img { width: 100%; height: 100%; object-fit: cover; }
+        .card { background: #D2F6E7; border-radius: 8px; border: 1px solid #70B2AF; overflow: hidden; display: flex; flex-direction: column; }
+        .card.low-stock { background: #FF8080; border-color: #cc0000; }
+        .card-img { height: 180px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; }
+        .card-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
         .card-body { padding: 15px; flex: 1; display: flex; flex-direction: column; }
-        .cat { font-size: 12px; color: #777; margin-bottom: 5px; }
-        .title { font-size: 18px; font-weight: bold; margin: 0 0 10px; }
-        .info { font-size: 13px; margin: 3px 0; color: #444; }
-        .desc { font-size: 13px; color: #666; margin: 10px 0; }
+        .cat { font-size: 13px; color: #444; margin-bottom: 5px; }
+        .title { font-size: 19px; font-weight: bold; margin: 0 0 10px; }
+        .info { font-size: 14px; margin: 3px 0; }
+        .desc { font-size: 14px; margin: 10px 0; }
         .sizes { margin-top: auto; padding-top: 10px; }
-        .badge { display: inline-block; padding: 3px 8px; font-size: 12px; border-radius: 4px; margin: 2px 2px 0 0; }
-        .in-stock { background: #d1e7dd; color: #0f5132; font-weight: bold; }
-        .out-stock { background: #f8f9fa; color: #adb5bd; text-decoration: line-through; border: 1px solid #dee2e6; }
-        .footer { border-top: 1px solid #eee; margin-top: 15px; padding-top: 10px; }
-        .price { font-size: 18px; font-weight: bold; color: #000; display: block; margin-bottom: 10px; }
+        .badge { display: inline-block; padding: 3px 8px; font-size: 13px; border-radius: 4px; margin: 2px 2px 0 0; }
+        .in-stock { background: #FFFFFF; color: #0f5132; font-weight: bold; border: 1px solid #70B2AF; }
+        .out-stock { background: #f8f9fa; color: #888; text-decoration: line-through; }
+        .footer { border-top: 1px solid rgba(0,0,0,0.1); margin-top: 15px; padding-top: 10px; }
+        .price { font-size: 19px; font-weight: bold; display: block; margin-bottom: 10px; }
         .buy-form { display: flex; gap: 8px; }
-        .buy-form select { padding: 6px; border: 1px solid #ccc; border-radius: 4px; flex: 1; }
-        .buy-form button { padding: 6px 14px; background: #198754; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
-        .alert { padding: 10px 15px; border-radius: 6px; margin-bottom: 20px; font-size: 14px; }
-        .success { background: #d1e7dd; color: #0f5132; }
-        .error { background: #f8d7da; color: #842029; }
-        .empty { background: #fff; padding: 20px; border-radius: 8px; text-align: center; color: #666; }
+        .buy-form select { padding: 6px; border: 1px solid #70B2AF; border-radius: 4px; flex: 1; font-family: Calibri, sans-serif; }
+        .buy-form button { padding: 6px 14px; background: #70B2AF; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-family: Calibri, sans-serif; }
+        .alert { padding: 10px 15px; border-radius: 6px; margin-bottom: 20px; font-size: 15px; }
+        .success { background: #D2F6E7; border: 1px solid #70B2AF; }
+        .error { background: #FF8080; color: #000; }
     </style>
 </head>
 <body>
@@ -74,13 +74,10 @@
 
     <div class="grid">
         @forelse($products as $product)
-            <div class="card">
+            @php $totalStock = $product->variants->sum('stock'); @endphp
+            <div class="card {{ $totalStock <= 3 ? 'low-stock' : '' }}">
                 <div class="card-img">
-                    @if($product->image)
-                        <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}">
-                    @else
-                        Фото: {{ $product->name }}
-                    @endif
+                    <img src="{{ asset('images/' . ($product->image ?: 'picture.png')) }}" alt="{{ $product->name }}">
                 </div>
 
                 <div class="card-body">
@@ -91,7 +88,7 @@
                     <div class="desc">{{ $product->description }}</div>
 
                     <div class="sizes">
-                        <div style="font-size: 12px; font-weight: bold; margin-bottom: 4px;">Размеры:</div>
+                        <div style="font-size: 13px; font-weight: bold; margin-bottom: 4px;">Размеры:</div>
                         @foreach($product->variants as $variant)
                             @if($variant->stock > 0)
                                 <span class="badge in-stock">{{ $variant->size }} ({{ $variant->stock }} шт.)</span>
@@ -117,14 +114,14 @@
                                     <button type="submit">В корзину</button>
                                 </form>
                             @else
-                                <span style="font-size: 13px; color: #999;">Нет в наличии</span>
+                                <span style="font-size: 14px; font-weight: bold;">Нет в наличии</span>
                             @endif
                         @endauth
                     </div>
                 </div>
             </div>
         @empty
-            <div class="empty" style="grid-column: 1 / -1;">В каталоге пока нет товаров.</div>
+            <div style="grid-column: 1 / -1; text-align: center; padding: 20px;">В каталоге пока нет товаров.</div>
         @endforelse
     </div>
 </div>

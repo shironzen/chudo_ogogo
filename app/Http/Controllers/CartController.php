@@ -52,13 +52,13 @@ class CartController extends Controller
     }
 
     public function remove($id)
-    {
-        $cart = session()->get('cart', []);
-        unset($cart[$id]);
-        session()->put('cart', $cart);
+{
+    $cart = session()->get('cart', []);
+    unset($cart[(int) $id], $cart[(string) $id]);
+    session()->put('cart', $cart);
 
-        return back();
-    }
+    return back();
+}
 
     public function checkout()
     {

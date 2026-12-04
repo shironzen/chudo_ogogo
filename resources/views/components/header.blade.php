@@ -1,13 +1,18 @@
+<link rel="icon" href="{{ asset('images/Чудо Обувь.ico') }}">
 <style>
-    header { background: #222; color: #fff; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
-    header a { color: #fff; text-decoration: none; margin-left: 15px; font-size: 14px; }
-    .brand { font-size: 20px; font-weight: bold; margin-left: 0 !important; }
+    header { background: #D2F6E7; color: #222; padding: 12px 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #70B2AF; }
+    header a { color: #222; text-decoration: none; margin-left: 15px; font-size: 15px; font-weight: bold; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; margin-left: 0 !important; }
+    .brand img { height: 40px; width: auto; }
     .nav-right { display: flex; align-items: center; gap: 15px; }
-    .btn-logout { background: transparent; border: 1px solid #fff; color: #fff; padding: 5px 12px; border-radius: 4px; cursor: pointer; }
+    .btn-logout { background: #70B2AF; border: none; color: #fff; padding: 6px 14px; border-radius: 4px; cursor: pointer; font-family: Calibri, sans-serif; font-weight: bold; }
 </style>
 
 <header>
-    <a href="{{ route('catalog') }}" class="brand">Чудо Обувь</a>
+    <a href="{{ route('catalog') }}" class="brand">
+        <img src="{{ asset('images/Чудо Обувь.png') }}" alt="Логотип">
+        <span>Чудо Обувь</span>
+    </a>
     <div class="nav-right">
         <a href="{{ route('catalog') }}">Каталог</a>
         @auth

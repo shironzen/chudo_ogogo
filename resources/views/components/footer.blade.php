@@ -1,5 +1,5 @@
 <style>
-    footer { background: #222; color: #aaa; text-align: center; padding: 15px; font-size: 13px; margin-top: auto; }
+    footer { background: #D2F6E7; color: #222; text-align: center; padding: 15px; font-size: 14px; margin-top: auto; border-top: 2px solid #70B2AF; }
 </style>
 
 <footer>
